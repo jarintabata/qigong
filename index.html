@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCM Qigong Morning Routine</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410; --paper: #f5f0e8; --warm: #c8956c;
+    --accent: #8b3a2a; --muted: #a09080; --green: #3d6b4f; --pale: #ede8de;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:'DM Serif Display',serif; min-height:100vh; overflow-x:hidden; }
+  header { padding:40px 32px 28px; text-align:center; border-bottom:1px solid rgba(160,144,128,0.3); }
+  .tag { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+  header h1 { font-size:clamp(24px,5vw,46px); font-weight:400; line-height:1.1; }
+  header h1 em { font-style:italic; color:var(--accent); }
+  .brush { width:70px; height:3px; background:linear-gradient(90deg,transparent,var(--warm),transparent); margin:13px auto; border-radius:2px; }
+  .sub { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); letter-spacing:1px; }
+  .overview { max-width:480px; margin:0 auto; padding:20px 20px 0; }
+  .ov-title { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+  .ov-list { display:flex; flex-direction:column; gap:1px; }
+  .ov-item { display:flex; align-items:center; gap:12px; padding:9px 12px; background:rgba(255,255,255,0.55); border:1px solid rgba(160,144,128,0.13); cursor:pointer; transition:all 0.2s; border-radius:2px; }
+  .ov-item:hover { background:white; }
+  .ov-item.active { background:white; border-color:var(--warm); }
+  .ov-item.done { opacity:0.45; }
+  .ov-n { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); width:18px; }
+  .ov-name { font-size:13px; flex:1; }
+  .ov-reps { font-family:'DM Mono',monospace; font-size:10px; color:var(--warm); }
+  .ov-ck { font-size:11px; opacity:0; }
+  .done .ov-ck { opacity:1; }
+  .dots { display:flex; justify-content:center; gap:8px; padding:18px 32px; flex-wrap:wrap; }
+  .dot { width:8px; height:8px; border-radius:50%; border:1.5px solid var(--muted); background:transparent; transition:all 0.35s; cursor:pointer; }
+  .dot.done { background:var(--green); border-color:var(--green); }
+  .dot.active { background:var(--accent); border-color:var(--accent); transform:scale(1.45); }
+  .wrap { max-width:480px; margin:0 auto; padding:0 20px 100px; }
+  .card { background:white; border:1px solid rgba(160,144,128,0.18); border-radius:4px; overflow:hidden; box-shadow:0 8px 40px rgba(26,20,16,0.07),0 2px 6px rgba(26,20,16,0.04); animation:cardIn .4s ease forwards; }
+  @keyframes cardIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+  .stage { position:relative; overflow:hidden; background:#c8bfae; width:100%; }
+  .stage img { width:100%; display:block; }
+  .badge { position:absolute; top:12px; left:14px; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; color:rgba(255,255,255,0.9); background:rgba(0,0,0,0.28); padding:3px 8px; border-radius:2px; backdrop-filter:blur(4px); }
+  .info { padding:20px 22px 16px; }
+  .ex-name { font-size:23px; color:var(--ink); line-height:1.2; margin-bottom:3px; }
+  .ex-name em { font-style:italic; color:var(--accent); }
+  .ex-reps { font-family:'DM Mono',monospace; font-size:11px; color:var(--warm); letter-spacing:1px; margin-bottom:13px; }
+  .ex-desc { font-family:'Noto Serif TC',serif; font-size:12.5px; line-height:1.9; color:#58504a; margin-bottom:13px; }
+  .tcm { display:inline-block; background:rgba(61,107,79,0.07); border:1px solid rgba(61,107,79,0.18); color:var(--green); font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; text-transform:uppercase; padding:4px 9px; border-radius:2px; }
+  .timer-row { margin:13px 0 0; padding-top:13px; border-top:1px solid var(--pale); display:flex; align-items:center; gap:12px; }
+  .tring { position:relative; width:44px; height:44px; flex-shrink:0; }
+  .tring svg { transform:rotate(-90deg); }
+  .rbg { fill:none; stroke:var(--pale); stroke-width:3; }
+  .rfill { fill:none; stroke:var(--accent); stroke-width:3; stroke-linecap:round; stroke-dasharray:113.1; stroke-dashoffset:113.1; transition:stroke-dashoffset 1s linear; }
+  .tnum { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'DM Mono',monospace; font-size:11px; color:var(--ink); }
+  .tlabel { font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:1px; line-height:1.5; }
+  .tbtn { margin-left:auto; background:none; border:1.5px solid var(--accent); color:var(--accent); font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; padding:7px 13px; cursor:pointer; border-radius:2px; transition:all 0.2s; }
+  .tbtn:hover { background:var(--accent); color:white; }
+  .tbtn.on { border-color:var(--muted); color:var(--muted); }
+  .navrow { display:flex; gap:10px; padding:0 22px 20px; margin-top:4px; }
+  .btn { flex:1; padding:12px; border:none; cursor:pointer; font-family:'DM Serif Display',serif; font-size:15px; border-radius:3px; transition:all 0.2s; }
+  .prev { background:var(--pale); color:var(--muted); border:1px solid rgba(160,144,128,0.25); }
+  .prev:hover { background:#ddd5c8; color:var(--ink); }
+  .next { background:var(--ink); color:var(--paper); }
+  .next:hover { background:var(--accent); }
+  .done-card { background:white; border:1px solid rgba(160,144,128,0.18); border-radius:4px; padding:46px 30px; text-align:center; box-shadow:0 8px 40px rgba(26,20,16,0.07); display:none; animation:cardIn .5s ease forwards; }
+  .done-card.show { display:block; }
+  .done-card h2 { font-size:26px; margin-bottom:8px; }
+  .done-card p { font-family:'Noto Serif TC',serif; font-size:13px; color:var(--muted); line-height:1.85; margin-bottom:22px; }
+  .rbtn { background:var(--ink); color:var(--paper); border:none; padding:12px 30px; font-family:'DM Serif Display',serif; font-size:15px; border-radius:3px; cursor:pointer; }
+  .rbtn:hover { background:var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">@shiva_yogasana · TCM Practice</div>
+  <h1>Qigong <em>Morning</em><br>Routine</h1>
+  <div class="brush"></div>
+  <div class="sub">Traditional Chinese Medicine · Moving Meditation · 7 exercises</div>
+</header>
+
+<div class="overview">
+  <div class="ov-title">Full Sequence</div>
+  <div class="ov-list" id="ovList"></div>
+</div>
+<div style="height:14px"></div>
+<div class="dots" id="dots"></div>
+
+<div class="wrap">
+  <div class="card" id="card">
+    <div class="stage">
+      <img id="gifImg" src="" alt="Exercise animation"/>
+      <div class="badge" id="badge"></div>
+    </div>
+    <div class="info">
+      <div class="ex-name" id="exName"></div>
+      <div class="ex-reps" id="exReps"></div>
+      <div class="ex-desc" id="exDesc"></div>
+      <div class="tcm" id="exTcm"></div>
+      <div class="timer-row">
+        <div class="tring">
+          <svg viewBox="0 0 44 44" width="44" height="44">
+            <circle class="rbg" cx="22" cy="22" r="18"/>
+            <circle class="rfill" id="ring" cx="22" cy="22" r="18"/>
+          </svg>
+          <div class="tnum" id="tnum">—</div>
+        </div>
+        <div class="tlabel">ESTIMATED<br>DURATION</div>
+        <button class="tbtn" id="tbtn" onclick="startTimer()">Start</button>
+      </div>
+    </div>
+    <div class="navrow">
+      <button class="btn prev" id="prevBtn" onclick="nav(-1)">← Prev</button>
+      <button class="btn next" id="nextBtn" onclick="nav(1)">Next →</button>
+    </div>
+  </div>
+  <div class="done-card" id="doneCard">
+    <div style="font-size:44px;margin-bottom:18px">☯</div>
+    <h2>Practice <em style="font-style:italic;color:var(--accent)">Complete</em></h2>
+    <p>You've completed all 7 movements.<br>Allow the qi to settle. Breathe naturally.</p>
+    <button class="rbtn" onclick="restart()">Begin Again</button>
+  </div>
+</div>
+
+<script>
+const EX = [
+  { nameHTML:'Lymphatic <em>Hop</em>', name:'Lymphatic Hop', reps:'× 50 reps',
+    gif:'qigong-hop.gif',
+    desc:'Stand feet hip-width, knees soft. Bounce gently — heels barely leave the ground. Arms hang with elbows softly bent near your waist, shaking naturally. Jaw relaxed. Micro-bounce, not a jump.',
+    tcm:'Activates lymphatic drainage · Grounds shen', dur:60 },
+  { nameHTML:'<em>Rag</em> Dolls', name:'Rag Dolls', reps:'× 30 reps',
+    gif:'qigong-rag.gif',
+    desc:'Stand upright, feet shoulder-width. Swing your torso left and right, staying tall. Let both arms fly completely loose — no muscle engagement. They fling out with centrifugal momentum as your body twists.',
+    tcm:'Releases shoulder & spinal tension · Stimulates kidney meridian', dur:45 },
+  { nameHTML:'Arm <em>Swings</em>', name:'Arm Swings', reps:'× 30 reps',
+    gif:'qigong-swing.gif',
+    desc:'Feet hip-width, body relaxed. One arm swings all the way up overhead while the other swings down and behind the hip. Alternate continuously with full range of motion, using momentum — not muscle control.',
+    tcm:'Opens lung & heart meridians · Releases pectoral tension', dur:45 },
+  { nameHTML:'Full Body <em>Tapping</em>', name:'Full Body Tapping', reps:'Full body pass',
+    gif:'qigong-tap.gif',
+    desc:'Phase 1: upright, use one open palm to firmly tap the opposite wrist and forearm. Phase 2: bend forward ~60° and use both palms to tap firmly down the thighs and shins, then back up. Straighten and repeat.',
+    tcm:'Stimulates meridians · Clears stagnation · Wakes circulation', dur:90 },
+  { nameHTML:'Body <em>Waves</em>', name:'Body Waves', reps:'× 10 reps',
+    gif:'qigong-wave.gif',
+    desc:'Start in a deep forward fold, arms hanging loose. Roll up slowly through the entire spine — from base upward — until standing tall with chin slightly lifted. Reverse back down. Slow, fluid, continuous.',
+    tcm:'Mobilises full spine · Regulates du mai governing vessel', dur:60 },
+  { nameHTML:'Horse Stance <em>Arms</em>', name:'Horse Stance + Arms', reps:'× 20 reps',
+    gif:'qigong-horse.gif',
+    desc:'Wide stance, toes turned out, moderate squat — hold it. Arms cycle: hands together overhead (steepled), lower to prayer at chest, open wide out to sides at shoulder height, sweep back up.',
+    tcm:'Builds lower body qi · Strengthens kidney energy · Grounds', dur:60 },
+  { nameHTML:'Horse Stance <em>Hip Mobility</em>', name:'Horse Stance Hip Mobility', reps:'× 20 reps',
+    gif:'qigong-hip.gif',
+    desc:'Same wide squat, hold. Cross both arms firmly over your chest. Shift your weight and hips side to side — left hip drops as you shift left, right as you shift right. Feet stay flat and planted.',
+    tcm:'Opens kua hip crease · Activates lower dan tian · Lubricates hip joints', dur:45 },
+];
+
+let cur=0, done=new Set(), tiv=null, tsec=0, tmax=0, trun=false;
+
+function render() {
+  const e = EX[cur];
+  const c = document.getElementById('card');
+  c.style.animation='none'; c.offsetHeight; c.style.animation='';
+  const img = document.getElementById('gifImg');
+  img.src = '';
+  setTimeout(() => { img.src = e.gif; }, 10);
+  document.getElementById('badge').textContent = `0${cur+1} / 0${EX.length}`;
+  document.getElementById('exName').innerHTML = e.nameHTML;
+  document.getElementById('exReps').textContent = e.reps;
+  document.getElementById('exDesc').textContent = e.desc;
+  document.getElementById('exTcm').textContent = e.tcm;
+  clrT(); tmax=e.dur; tsec=e.dur; updT();
+  document.getElementById('tbtn').textContent='Start';
+  document.getElementById('tbtn').classList.remove('on');
+  document.getElementById('ring').style.strokeDashoffset=113.1;
+  document.getElementById('prevBtn').style.opacity=cur===0?'0.3':'1';
+  document.getElementById('prevBtn').disabled=cur===0;
+  document.getElementById('nextBtn').textContent=cur===EX.length-1?'Finish ✓':'Next →';
+  renderDots(); renderOv();
+}
+
+function renderDots() {
+  const d=document.getElementById('dots'); d.innerHTML='';
+  EX.forEach((_,i)=>{
+    const dot=document.createElement('div');
+    dot.className='dot'+(done.has(i)?' done':'')+(i===cur?' active':'');
+    dot.onclick=()=>{cur=i;render();};
+    d.appendChild(dot);
+  });
+}
+
+function renderOv() {
+  const l=document.getElementById('ovList'); l.innerHTML='';
+  EX.forEach((e,i)=>{
+    const item=document.createElement('div');
+    item.className='ov-item'+(i===cur?' active':'')+(done.has(i)?' done':'');
+    item.innerHTML=`<span class="ov-n">${String(i+1).padStart(2,'0')}</span><span class="ov-name">${e.name}</span><span class="ov-reps">${e.reps}</span><span class="ov-ck">✓</span>`;
+    item.onclick=()=>{cur=i;render();};
+    l.appendChild(item);
+  });
+}
+
+function nav(d) {
+  if(d===1){ done.add(cur); if(cur===EX.length-1){finish();return;} cur++; }
+  else { if(cur===0)return; cur--; }
+  render();
+}
+
+function finish() {
+  clrT();
+  document.getElementById('card').style.display='none';
+  document.getElementById('dots').style.display='none';
+  const dc=document.getElementById('doneCard');
+  dc.style.display='block'; dc.classList.add('show');
+  renderOv();
+}
+
+function restart() {
+  cur=0; done.clear();
+  document.getElementById('card').style.display='block';
+  document.getElementById('dots').style.display='flex';
+  document.getElementById('doneCard').style.display='none';
+  render();
+}
+
+function startTimer() {
+  if(trun){ clrT(); tsec=tmax; updT(); document.getElementById('tbtn').textContent='Start'; document.getElementById('tbtn').classList.remove('on'); document.getElementById('ring').style.strokeDashoffset=113.1; return; }
+  trun=true; document.getElementById('tbtn').textContent='Reset'; document.getElementById('tbtn').classList.add('on');
+  tiv=setInterval(()=>{ tsec--; updT(); document.getElementById('ring').style.strokeDashoffset=113.1*(tsec/tmax); if(tsec<=0){clrT();document.getElementById('tnum').textContent='✓';document.getElementById('tbtn').textContent='Done';} },1000);
+}
+
+function clrT(){if(tiv)clearInterval(tiv);tiv=null;trun=false;}
+function updT(){const m=Math.floor(tsec/60),s=tsec%60;document.getElementById('tnum').textContent=m>0?`${m}:${String(s).padStart(2,'0')}`:`${tsec}s`;}
+
+render();
+</script>
+</body>
+</html>
